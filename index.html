@@ -101,6 +101,41 @@ name+" is a motivated professional interested in opportunities as a "+job+
 ". This profile is a starting draft. Improve it before applying.";
 }
 </script>
+async function generate() {
+  const name = document.getElementById('name').value.trim();
+  const job = document.getElementById('job').value.trim();
+  const skills = document.getElementById('skills').value.trim();
+  const result = document.getElementById('result');
+
+  if (!name || !job || !skills) {
+    result.textContent = "Please complete all fields.";
+    return;
+  }
+
+  result.textContent = "Generating your career profile with AI...";
+
+  try {
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name, job, skills })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI generation failed.");
+    }
+
+    result.textContent = "YOUR CAREER PROFILE\n\n" + data.result;
+
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
+}
+
 
 </body>
 </html>
