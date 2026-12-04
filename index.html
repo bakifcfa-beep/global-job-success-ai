@@ -80,27 +80,9 @@ footer{text-align:center;padding:25px;color:#65738b}
 </footer>
 
 <script>
-function generate(){
-const name=document.getElementById('name').value;
-const job=document.getElementById('job').value;
-const skills=document.getElementById('skills').value;
 
-if(!name || !job || !skills){
-alert("Please complete all fields.");
-return;
-}
 
-document.getElementById('result').textContent=
-"YOUR CAREER PROFILE\n\n"+
-"Name: "+name+"\n"+
-"Profession: "+job+"\n"+
-"Experience and skills: "+skills+
-"\n\nProfessional summary:\n"+
-name+" is a motivated professional interested in opportunities as a "+job+
-". Key skills and experience include: "+skills+
-". This profile is a starting draft. Improve it before applying.";
-}
-</script>
+
 async function generate() {
   const name = document.getElementById('name').value.trim();
   const job = document.getElementById('job').value.trim();
@@ -137,5 +119,6 @@ async function generate() {
 }
 
 
+</script>
 </body>
 </html>
